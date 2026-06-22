@@ -1,0 +1,22 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Data and generated artifacts
+data/raw/
+data/processed/
+models/*.pt
+models/*.pth
+models/*.onnx
+outputs/*.png
+outputs/*.csv
+outputs/*.json
+outputs/*.log
+
+# Local secrets and OS files
+.env
+.DS_Store
+Thumbs.db

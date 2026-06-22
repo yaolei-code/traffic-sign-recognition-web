@@ -1,0 +1,92 @@
+# Traffic Sign Recognition Web System
+
+基于深度学习的交通标志识别与模型对比系统。项目面向小学期“智能应用综合实习”，提供 CNN baseline、ResNet18/MobileNetV2 改进模型、指标对比和 Streamlit Web 演示。
+
+## Project Goal
+
+输入一张交通标志图片，系统输出交通标志类别、Top-3 置信度，并展示不同模型在测试集上的 Accuracy、Precision、Recall、F1、混淆矩阵和训练结果。
+
+## Why This Fits the Course
+
+- 实用性：交通标志识别可用于辅助驾驶、道路安全和智能交通场景。
+- 科学性：核心问题是图像分类，可设置 baseline 和改进模型。
+- 系统性：包含数据处理、模型训练、模型评估、Web 推理、指标可视化等模块。
+- 考核性：用准确率、F1、混淆矩阵、训练曲线和推理效果进行量化验收。
+
+## Model Design
+
+| Role | Model | Purpose |
+| --- | --- | --- |
+| Baseline | Simple CNN | 自建小型卷积网络，作为基础对照 |
+| Improved | ResNet18 | 使用迁移学习提升识别能力 |
+| Improved | MobileNetV2 | 使用轻量化网络提升部署友好性 |
+
+## Project Structure
+
+```text
+traffic-sign-recognition-web/
+├── app.py                    # Streamlit Web app
+├── train.py                  # Train CNN / ResNet18 / MobileNetV2
+├── evaluate.py               # Evaluate saved weights
+├── configs/
+│   └── classes.py            # GTSRB class labels
+├── src/
+│   ├── data.py               # Dataset and DataLoader
+│   ├── gradcam.py            # Grad-CAM helper
+│   ├── metrics.py            # Metrics and plots
+│   ├── models.py             # Model factory
+│   ├── predictor.py          # Inference wrapper
+│   └── transforms.py         # Image preprocessing
+├── data/                     # Local dataset, ignored by Git
+├── models/                   # Trained weights, ignored by Git
+├── outputs/                  # Metrics and generated charts
+└── docs/                     # Course planning notes
+```
+
+## Quick Start
+
+Recommended runtime: Python 3.10 or newer.
+
+Create a virtual environment and install dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Train the baseline CNN:
+
+```powershell
+python train.py --model cnn --epochs 5 --batch-size 64
+```
+
+Train an improved model:
+
+```powershell
+python train.py --model mobilenet_v2 --epochs 5 --batch-size 64 --lr 0.0003
+```
+
+Run the Web app:
+
+```powershell
+streamlit run app.py
+```
+
+For a fast smoke test, train on a small class subset first:
+
+```powershell
+python train.py --model cnn --epochs 2 --class-ids 0,1,2,14,17,33,34,35
+```
+
+## Deliverables for Course
+
+- Baseline model result: CNN metrics and confusion matrix
+- Improved model result: ResNet18 or MobileNetV2 metrics
+- Application system: Streamlit upload and prediction interface
+- Technical report: problem definition, data, model design, system architecture, experiments
+- Defense materials: PPT, screenshots, model comparison table, Q&A notes
+
+## Notes
+
+The GTSRB dataset is downloaded by `torchvision.datasets.GTSRB` when `train.py` runs with the default `--download` behavior. The data and trained weights are intentionally excluded from Git.
