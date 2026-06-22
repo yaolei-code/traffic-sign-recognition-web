@@ -50,10 +50,12 @@ Recommended runtime: Python 3.10 or newer.
 Create a virtual environment and install dependencies:
 
 ```powershell
-python -m venv .venv
+py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+If your computer already has an older Python, keep it unchanged and use Python 3.10/3.11 only inside this project virtual environment. See [Team reproduction guide](docs/team_setup.md).
 
 Train the baseline CNN:
 
@@ -90,6 +92,7 @@ python train.py --model cnn --epochs 2 --class-ids 0,1,2,14,17,33,34,35
 ## Course Docs
 
 - [Windows setup guide](docs/setup_windows.md)
+- [Team reproduction guide](docs/team_setup.md)
 - [Project plan](docs/project_plan.md)
 - [Minimum delivery checklist](docs/minimum_delivery.md)
 - [Architecture diagram](docs/architecture.md)
