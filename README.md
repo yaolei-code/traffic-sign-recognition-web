@@ -87,6 +87,14 @@ python train.py --model cnn --epochs 2 --class-ids 0,1,2,14,17,33,34,35
 - Technical report: problem definition, data, model design, system architecture, experiments
 - Defense materials: PPT, screenshots, model comparison table, Q&A notes
 
+## Course Docs
+
+- [Windows setup guide](docs/setup_windows.md)
+- [Project plan](docs/project_plan.md)
+- [Minimum delivery checklist](docs/minimum_delivery.md)
+- [Architecture diagram](docs/architecture.md)
+- [Defense Q&A card](docs/defense_qa.md)
+
 ## Notes
 
 The GTSRB dataset is downloaded by `torchvision.datasets.GTSRB` when `train.py` runs with the default `--download` behavior. The data and trained weights are intentionally excluded from Git.
