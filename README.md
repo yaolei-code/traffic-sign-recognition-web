@@ -30,6 +30,8 @@ traffic-sign-recognition-web/
 ├── evaluate.py               # Evaluate saved weights
 ├── configs/
 │   └── classes.py            # GTSRB class labels
+├── assets/
+│   └── standard_signs/       # Clear sign gallery icons for Web display
 ├── src/
 │   ├── data.py               # Dataset and DataLoader
 │   ├── gradcam.py            # Grad-CAM helper
@@ -91,6 +93,9 @@ python train.py --model cnn --epochs 2 --class-ids 0,1,2,14,17,33,34,35
 
 ## Course Docs
 
+- [Continue context / handoff note](docs/continue_context.md)
+- [Teammate handoff guide](docs/teammate_handoff.md)
+- [Internship diary](docs/internship_diary.md)
 - [Windows setup guide](docs/setup_windows.md)
 - [Team reproduction guide](docs/team_setup.md)
 - [Project plan](docs/project_plan.md)

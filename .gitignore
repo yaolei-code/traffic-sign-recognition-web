@@ -7,6 +7,9 @@ __pycache__/
 .idea/
 
 # Data and generated artifacts
+data/
+models/
+outputs/
 data/raw/
 data/processed/
 models/*.pt
@@ -16,6 +19,20 @@ outputs/*.png
 outputs/*.csv
 outputs/*.json
 outputs/*.log
+logs/
+backup_*/
+teammate_package/
+teammate_package.zip
+assets/class_samples/
+
+# Optional network gallery experiments
+configs/gallery_map.py
+scripts/download_gallery.py
+
+# Local project notes/templates generated for submission
+*.docx
+.reasonix/
+reasonix.toml
 
 # Local secrets and OS files
 .env

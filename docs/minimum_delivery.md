@@ -74,18 +74,44 @@
 截至当前版本：
 
 - 已完成项目文件夹与 Git 初始化
-- 已完成 Streamlit Web 页面骨架
+- 已完成 Streamlit 中文 Web 页面
 - 已完成 CNN、ResNet18、MobileNetV2 模型代码
 - 已完成训练脚本和评估脚本
 - 已完成指标表、混淆矩阵、模型对比图生成逻辑
 - 已完成项目计划、架构图、答辩问答卡
 - 已完成 Windows 运行说明和环境检查脚本
+- 已完成 GTSRB 数据集下载与预处理
+- 已完成完整 43 类 CNN baseline 训练
+- 已完成完整 43 类 MobileNetV2 改进模型训练
+- 已生成真实模型权重：
+  - `models/cnn.pth`
+  - `models/mobilenet_v2.pth`
+- 已生成真实实验结果：
+  - `outputs/metrics.csv`
+  - `outputs/confusion_matrix.png`
+  - `outputs/model_comparison.png`
+- 已完成 Web 端真实预测演示
+- 已完成 43 类交通标志清晰图鉴
+- 已完成队友运行说明和继续开发上下文文档
+
+当前 43 类训练结果：
+
+| 模型 | Accuracy | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| CNN baseline | 94.51% | 93.60% | 92.63% | 92.63% |
+| MobileNetV2 | 95.40% | 93.49% | 93.85% | 93.42% |
+
+当前结论：
+
+- 项目已经满足开题、中期检查和结题答辩的最低可交付要求。
+- MobileNetV2 相比 CNN baseline 有指标提升，可作为改进算法效果说明。
+- 完整 43 类训练、中文 Web 页面和清晰类别图鉴属于展示完整度提升。
 
 还没完成：
 
-- 依赖安装
-- GTSRB 数据集下载
-- CNN baseline 实际训练
-- MobileNetV2/ResNet18 实际训练
-- 真实模型权重和真实指标产物
-- Web 端真实预测演示
+- 截取 3-5 张系统截图
+- 制作结题答辩 PPT
+- 整理实习报告
+- 根据实际成员情况确认分工说明
+- 可选：补充 Grad-CAM 热力图
+- 可选：补充错误样例分析
