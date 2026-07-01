@@ -59,4 +59,4 @@ def build_model(name: str, num_classes: int = NUM_CLASSES, pretrained: bool = Tr
 
 
 def available_models() -> list[str]:
-    return ["cnn", "resnet18", "mobilenet_v2"]
+    return ["cnn", "mobilenet_v2"]

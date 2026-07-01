@@ -23,6 +23,7 @@ logs/
 backup_*/
 teammate_package/
 teammate_package.zip
+traffic-sign-recognition-web-*.zip
 assets/class_samples/
 
 # Optional network gallery experiments

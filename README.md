@@ -1,6 +1,6 @@
 # Traffic Sign Recognition Web System
 
-基于深度学习的交通标志识别与模型对比系统。项目面向小学期“智能应用综合实习”，提供 CNN baseline、ResNet18/MobileNetV2 改进模型、指标对比和 Streamlit Web 演示。
+基于深度学习的交通标志识别与模型对比系统。项目面向小学期“智能应用综合实习”，提供 CNN baseline、MobileNetV2 改进模型、指标对比和 Streamlit Web 演示；ResNet18 代码保留为可扩展模型。
 
 ## Project Goal
 
@@ -18,8 +18,8 @@
 | Role | Model | Purpose |
 | --- | --- | --- |
 | Baseline | Simple CNN | 自建小型卷积网络，作为基础对照 |
-| Improved | ResNet18 | 使用迁移学习提升识别能力 |
 | Improved | MobileNetV2 | 使用轻量化网络提升部署友好性 |
+| Extension | ResNet18 | 代码已支持，可在补充权重后扩展对比实验 |
 
 ## Project Structure
 
@@ -31,6 +31,7 @@ traffic-sign-recognition-web/
 ├── configs/
 │   └── classes.py            # GTSRB class labels
 ├── assets/
+│   ├── samples/              # 43 real GTSRB sample images for quick demo
 │   └── standard_signs/       # Clear sign gallery icons for Web display
 ├── src/
 │   ├── data.py               # Dataset and DataLoader
@@ -77,6 +78,11 @@ Run the Web app:
 streamlit run app.py
 ```
 
+Cloud demo:
+
+- http://168.144.141.97:9001
+- Maintenance note: [Cloud deployment guide](docs/cloud_deployment.md)
+
 For a fast smoke test, train on a small class subset first:
 
 ```powershell
@@ -86,7 +92,7 @@ python train.py --model cnn --epochs 2 --class-ids 0,1,2,14,17,33,34,35
 ## Deliverables for Course
 
 - Baseline model result: CNN metrics and confusion matrix
-- Improved model result: ResNet18 or MobileNetV2 metrics
+- Improved model result: MobileNetV2 metrics
 - Application system: Streamlit upload and prediction interface
 - Technical report: problem definition, data, model design, system architecture, experiments
 - Defense materials: PPT, screenshots, model comparison table, Q&A notes
@@ -102,6 +108,7 @@ python train.py --model cnn --epochs 2 --class-ids 0,1,2,14,17,33,34,35
 - [Minimum delivery checklist](docs/minimum_delivery.md)
 - [Architecture diagram](docs/architecture.md)
 - [Defense Q&A card](docs/defense_qa.md)
+- [Cloud deployment guide](docs/cloud_deployment.md)
 
 ## Notes
 

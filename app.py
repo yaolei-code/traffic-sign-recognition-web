@@ -124,9 +124,33 @@ with left:
     custom_weights = st.text_input("权重文件路径", value=str(default_weights_path(model_name)))
     uploaded = st.file_uploader("上传交通标志图片", type=["jpg", "jpeg", "png", "ppm"])
 
-    if uploaded is not None:
+    # 测试样例选择
+    sample_dir = Path("assets/samples")
+    sample_files = sorted(
+        sample_dir.glob("*.png") if sample_dir.exists() else [],
+        key=lambda p: int(p.stem) if p.stem.isdigit() else 999,
+    )
+    sample_labels = ["（不选择）"] + [
+        f"[{p.stem}] {CN_LABELS.get(GTSRB_CLASSES[int(p.stem)], GTSRB_CLASSES[int(p.stem)])}"
+        for p in sample_files if p.stem.isdigit() and int(p.stem) < len(GTSRB_CLASSES)
+    ]
+    sample_choice = st.selectbox("或选择测试样例", sample_labels, index=0)
+
+    # 预测逻辑：优先样例，其次上传
+    image = None
+    image_caption = ""
+
+    if sample_choice != "（不选择）":
+        class_id = int(sample_choice.split("]")[0].lstrip("["))
+        sample_path = sample_dir / f"{class_id}.png"
+        image = Image.open(sample_path)
+        image_caption = f"测试样例 #{class_id}"
+    elif uploaded is not None:
         image = Image.open(uploaded)
-        st.image(image, caption="上传图片", use_container_width=True)
+        image_caption = "上传图片"
+
+    if image is not None:
+        st.image(image, caption=image_caption, use_container_width=True)
 
         weights_path = Path(custom_weights)
         if not weights_path.exists():
@@ -156,7 +180,7 @@ with left:
             except Exception as exc:
                 st.error(f"预测失败：{exc}")
     else:
-        st.caption("上传一张交通标志图片，即可开始识别。")
+        st.caption("上传一张交通标志图片，或从下方测试样例中选择，即可开始识别。")
 
 with right:
     st.subheader("模型对比")
