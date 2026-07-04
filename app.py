@@ -156,7 +156,7 @@ with left:
     custom_weights = st.text_input("权重文件路径", value=str(default_weights_path(model_name)))
     input_mode = st.radio(
         "选择输入方式",
-        ["手机/电脑拍照", "上传图片", "测试样例"],
+        ["上传图片", "手机/电脑拍照", "测试样例"],
         horizontal=True,
     )
 
@@ -179,7 +179,7 @@ with left:
         if camera_photo is not None:
             image = Image.open(camera_photo)
             image_caption = "拍照图片"
-        st.caption("手机演示时，尽量让交通标志占画面主体，避免距离太远或背景过杂。")
+        st.caption("拍照功能适合 localhost 或 HTTPS 环境；手机演示时尽量让交通标志占画面主体。")
     elif input_mode == "上传图片":
         uploaded = st.file_uploader("上传交通标志图片", type=["jpg", "jpeg", "png", "ppm"])
         if uploaded is not None:
