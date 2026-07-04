@@ -53,6 +53,38 @@ def render_output_image(path: str, caption: str):
         st.info(f"{caption} 将在训练/评估后显示。")
 
 
+def render_prediction(image: Image.Image, caption: str, model_name: str, weights_path: Path) -> None:
+    st.image(image, caption=caption, use_container_width=True)
+
+    if not weights_path.exists():
+        st.warning(
+            "未找到该模型的训练权重，请先运行 train.py 训练模型，"
+            "或在上面填写正确的 .pth 文件路径。"
+        )
+        return
+
+    try:
+        predictor = load_predictor(model_name, str(weights_path))
+        predictions = predictor.predict(image, top_k=3)
+        for p in predictions:
+            p["中文名称"] = CN_LABELS.get(p["label"], p["label"])
+
+        best = predictions[0]
+        if best["confidence"] < 0.8:
+            st.warning(
+                f"可能不是已知类别：当前最接近 {best['中文名称']}，"
+                f"置信度 {best['confidence']:.2%}"
+            )
+        else:
+            st.success(f"最佳预测：{best['中文名称']}（置信度 {best['confidence']:.2%}）")
+
+        result_df = pd.DataFrame(predictions)
+        cols = ["class_id", "label", "中文名称", "confidence"]
+        st.dataframe(result_df[cols], use_container_width=True, hide_index=True)
+    except Exception as exc:
+        st.error(f"预测失败：{exc}")
+
+
 def sample_image_path(class_id: int) -> Path | None:
     """返回该类别的标准标志图路径，按优先级查找多个目录。"""
     candidates = [
@@ -122,7 +154,11 @@ with left:
     st.subheader("图片预测")
     model_name = st.selectbox("选择模型", available_models(), index=0)
     custom_weights = st.text_input("权重文件路径", value=str(default_weights_path(model_name)))
-    uploaded = st.file_uploader("上传交通标志图片", type=["jpg", "jpeg", "png", "ppm"])
+    input_mode = st.radio(
+        "选择输入方式",
+        ["手机/电脑拍照", "上传图片", "测试样例"],
+        horizontal=True,
+    )
 
     # 测试样例选择
     sample_dir = Path("assets/samples")
@@ -134,53 +170,38 @@ with left:
         f"[{p.stem}] {CN_LABELS.get(GTSRB_CLASSES[int(p.stem)], GTSRB_CLASSES[int(p.stem)])}"
         for p in sample_files if p.stem.isdigit() and int(p.stem) < len(GTSRB_CLASSES)
     ]
-    sample_choice = st.selectbox("或选择测试样例", sample_labels, index=0)
-
-    # 预测逻辑：优先样例，其次上传
+    # 预测逻辑：拍照、上传和测试样例共用同一套模型推理流程。
     image = None
     image_caption = ""
 
-    if sample_choice != "（不选择）":
-        class_id = int(sample_choice.split("]")[0].lstrip("["))
-        sample_path = sample_dir / f"{class_id}.png"
-        image = Image.open(sample_path)
-        image_caption = f"测试样例 #{class_id}"
-    elif uploaded is not None:
-        image = Image.open(uploaded)
-        image_caption = "上传图片"
+    if input_mode == "手机/电脑拍照":
+        camera_photo = st.camera_input("拍摄交通标志照片")
+        if camera_photo is not None:
+            image = Image.open(camera_photo)
+            image_caption = "拍照图片"
+        st.caption("手机演示时，尽量让交通标志占画面主体，避免距离太远或背景过杂。")
+    elif input_mode == "上传图片":
+        uploaded = st.file_uploader("上传交通标志图片", type=["jpg", "jpeg", "png", "ppm"])
+        if uploaded is not None:
+            image = Image.open(uploaded)
+            image_caption = "上传图片"
+    else:
+        sample_choice = st.selectbox("选择测试样例", sample_labels, index=0)
+        if sample_choice != "（不选择）":
+            class_id = int(sample_choice.split("]")[0].lstrip("["))
+            sample_path = sample_dir / f"{class_id}.png"
+            image = Image.open(sample_path)
+            image_caption = f"测试样例 #{class_id}"
 
     if image is not None:
-        st.image(image, caption=image_caption, use_container_width=True)
-
-        weights_path = Path(custom_weights)
-        if not weights_path.exists():
-            st.warning(
-                "未找到该模型的训练权重，请先运行 train.py 训练模型，"
-                "或在上面填写正确的 .pth 文件路径。"
-            )
-        else:
-            try:
-                predictor = load_predictor(model_name, str(weights_path))
-                predictions = predictor.predict(image, top_k=3)
-                # 翻译预测结果
-                for p in predictions:
-                    p["中文名称"] = CN_LABELS.get(p["label"], p["label"])
-                best = predictions[0]
-                if best["confidence"] < 0.8:
-                    st.warning(
-                        f"可能不是已知类别：当前最接近 {best['中文名称']}，"
-                        f"置信度 {best['confidence']:.2%}"
-                    )
-                else:
-                    st.success(f"最佳预测：{best['中文名称']}（置信度 {best['confidence']:.2%}）")
-                result_df = pd.DataFrame(predictions)
-                # 调整列顺序
-                cols = ["class_id", "label", "中文名称", "confidence"]
-                st.dataframe(result_df[cols], use_container_width=True, hide_index=True)
-            except Exception as exc:
-                st.error(f"预测失败：{exc}")
+        render_prediction(image, image_caption, model_name, Path(custom_weights))
     else:
-        st.caption("上传一张交通标志图片，或从下方测试样例中选择，即可开始识别。")
+        if input_mode == "手机/电脑拍照":
+            st.caption("点击上方拍照按钮，拍摄一张交通标志图片即可开始识别。")
+        elif input_mode == "上传图片":
+            st.caption("上传一张交通标志图片即可开始识别。")
+        else:
+            st.caption("从测试样例中选择一张图片即可开始识别。")
 
 with right:
     st.subheader("模型对比")

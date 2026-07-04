@@ -1,41 +1,43 @@
+# Python
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
-.idea/
 
-# Data and generated artifacts
+# IDE
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# Large generated artifacts (not for git)
 data/
 models/
 outputs/
-data/raw/
-data/processed/
-models/*.pt
-models/*.pth
-models/*.onnx
-outputs/*.png
-outputs/*.csv
-outputs/*.json
-outputs/*.log
 logs/
+
+# Course-only documents & PPTs
+*.docx
+*.pptx
+*.ppt
+*.doc
+~$*
+scripts/build_ppt_midterm.py
+
+# Backup / distribution
 backup_*/
 teammate_package/
-teammate_package.zip
-traffic-sign-recognition-web-*.zip
-assets/class_samples/
+*.zip
 
-# Optional network gallery experiments
-configs/gallery_map.py
-scripts/download_gallery.py
-
-# Local project notes/templates generated for submission
-*.docx
+# Agent config (not for teammates)
 .reasonix/
 reasonix.toml
+.codex/
+.agents/
 
-# Local secrets and OS files
-.env
-.DS_Store
-Thumbs.db
+# Generated assets (class_samples downloads on first run)
+assets/class_samples/

@@ -78,6 +78,14 @@ Run the Web app:
 streamlit run app.py
 ```
 
+Web demo supports three input modes:
+
+- 手机/电脑拍照：调用浏览器摄像头拍摄交通标志照片并识别。
+- 上传图片：上传本地图片进行识别。
+- 测试样例：选择内置 GTSRB 样例快速演示。
+
+For phone camera demos, open the Streamlit page on the phone and allow camera permission in the browser. If the browser blocks camera access on a plain `http://电脑IP:8501` address, use a deployed HTTPS address or a trusted tunnel for the live demo.
+
 Cloud demo:
 
 - http://168.144.141.97:9001
